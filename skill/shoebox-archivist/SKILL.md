@@ -196,6 +196,8 @@ Report a business result only after the delegation that produces it returns `com
 | `waiting_user` | Ask the user the question the expert or the plan needs, in one message, and wait. Do not continue dependent steps. |
 | `waiting_approval` | Tell the user an approval is pending and what it covers. Do not report the change as done and do not start steps that depend on it. |
 
+Access errors: when a `failed` result says access was refused, report which folder or file and whether reading or writing was refused, never retry with a different path, and offer `plan` mode when only writing was refused. See [privacy and permissions](references/privacy-and-permissions.md).
+
 Partial results are kept, not discarded. If 18 of 20 albums are created, the report lists the 18 with their identifiers and the 2 with their errors, and the ledger records both. Full state handling for each step and the edge cases to expect are in [states and edge cases](references/states-and-edge-cases.md).
 
 The final report always contains: images found, images dated by confidence level, albums created (name, identifier, photo count), stories saved (file path), file dates changed, files tagged, items skipped or failed with reasons, the ledger file path, and what the user can do next. Never claim a change that no expert confirmed.

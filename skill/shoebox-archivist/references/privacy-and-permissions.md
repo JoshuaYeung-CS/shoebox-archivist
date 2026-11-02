@@ -22,6 +22,12 @@ Family photos are some of the most personal files on a NAS. This Skill is design
 - The Skill never names, guesses, compares or searches for unknown faces, never creates people groups, and reports unnamed groups only as a count.
 - The Skill is not meant for identifying anyone; it is a personal archiving tool for the owner of the photos.
 
+## Whose permissions
+
+- Every delegation runs as the NAS user who is talking to the Skill. The Skill has no account of its own, never asks for administrator rights and cannot reach a folder that user cannot reach.
+- A refused read or write comes back as `failed` with the error as returned. The Skill names the folder or file and whether reading or writing was refused, never retries with a different path, and points the user to `plan` mode, which needs read access only.
+- Write access is needed only in `apply` mode: in the source folder for the ledger, in the story folder for stories, and on the files whose dates or tags change.
+
 ## What changes, and the approval each change needs
 
 Approval values are those recorded in the kit capability catalog. Every change happens only after the user says yes to the Archive Plan, and then the platform asks again where the catalog requires it.

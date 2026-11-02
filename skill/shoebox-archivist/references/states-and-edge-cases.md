@@ -29,6 +29,14 @@ General rules:
 |---|---|
 | Folder has no images | Report the folder and stop; suggest checking the folder name |
 | Folder has PDFs or other files | Ignored; only images are counted |
+| User cannot read the folder or a subfolder | Step 1 returns `failed` or leaves that subfolder out. Name the folder exactly and say the NAS account in use cannot read it; never look for another folder. If only a subfolder was refused, list it in the plan as not read and continue with the rest |
+| User can read the folder but not write to it | `plan` mode works in full. In `apply` mode the 8a ledger save fails, so the run stops before any change; say that nothing was changed, that the ledger needs write access to the source folder, and that the NAS administrator can grant it |
+| Story folder is outside what the user can write | Story saves fail with the error as returned; albums, file dates and tags are unaffected; offer to save the stories in the default Shoebox Stories folder instead |
+| Image the photo expert cannot read, such as a damaged file, a very large scan or an unsupported format | Step 3 returns an error for that path; after the one smaller retry it is listed as "could not be read" and left out of albums; suggest a JPEG copy of very large scans |
+| Folder or file names with apostrophes, quotes, accents or non-Latin script | Paths travel as task data, never inside the single-quoted instruction, and are reported exactly as the expert returned them |
+| A file is renamed, moved or deleted between the plan and apply | 8c lists it as not added; the ledger marks it `failed` with the reason; the Skill never searches for it elsewhere |
+| A newer ledger shows an unfinished run (status `planned`, no 8g ledger) | Tell the user an earlier run did not finish and offer to resume it or undo it before starting a new plan |
+| Scans in a shared folder used by several NAS users | The Skill acts only with the permissions of the user talking to it; albums and story notes are created for that user; other users see changes only where the platform shares them |
 | More than 300 images | First batch only; the ledger tells the next run where to continue |
 | Scans just copied in, not yet in the Photos index | People step returns nothing; dating still works because steps 1 and 3 use paths; the plan says people may appear after indexing |
 | Photo is a digital original, not a scan | Camera metadata wins; the plan labels it "digital original" |

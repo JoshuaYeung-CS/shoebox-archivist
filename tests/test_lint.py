@@ -75,6 +75,18 @@ def test_every_reference_is_linked_from_skill_md():
     assert files == links
 
 
+def test_access_errors_and_edge_cases_are_documented():
+    skill_md = (SKILL / "SKILL.md").read_text()
+    edge = (SKILL / "references" / "states-and-edge-cases.md").read_text()
+    privacy = (SKILL / "references" / "privacy-and-permissions.md").read_text()
+    assert "Access errors:" in skill_md and "references/privacy-and-permissions.md" in skill_md
+    for case in ("User cannot read the folder", "User can read the folder but not write to it",
+                 "apostrophes, quotes", "renamed, moved or deleted between the plan and apply",
+                 "shared folder used by several NAS users"):
+        assert case in edge, case
+    assert "## Whose permissions" in privacy
+
+
 def test_delegate_targets_match_catalog_agents():
     _, targets, count = lp.check_delegates((SKILL / "SKILL.md").read_text())
     assert count >= 10
