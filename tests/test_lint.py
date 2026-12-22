@@ -62,6 +62,28 @@ def test_disclosure_blank_is_reported_while_open(skill):
     assert "DISCLOSURE_BLANK_OPEN" not in codes(lp.lint_skill(skill), "warning")
 
 
+def test_release_build_refuses_an_open_blank(skill, tmp_path, capsys):
+    blank = tmp_path / "round1.md"
+    blank.write_text("## Tools used\n\n[JOSHUA TO FILL: tools]\n")
+    disclosure = skill / "references" / "disclosure.md"
+    disclosure.write_text(lp.OPEN_BLANK.sub("Filled in.", disclosure.read_text()))
+    dist = tmp_path / "dist"
+    base = ["--skill-dir", str(skill), "--dist", str(dist), "--round1", str(blank), "--no-kit"]
+
+    assert lp.main(base) == 0
+    assert "WARNING DISCLOSURE_BLANK_OPEN" in capsys.readouterr().out
+    assert (dist / f"{skill.name}.zip").exists()
+
+    assert lp.main(base + ["--release"]) == 1
+    assert "ERROR   DISCLOSURE_BLANK_OPEN" in capsys.readouterr().out
+    # The ZIP of the run before is gone too, so a refused package can't be submitted by mistake.
+    assert not (dist / f"{skill.name}.zip").exists()
+
+    blank.write_text("## Tools used\n\nFilled in.\n")
+    assert lp.main(base + ["--release"]) == 0
+    assert (dist / f"{skill.name}.zip").exists()
+
+
 def test_frontmatter_limits_of_real_package():
     fields, _, diags = lp.parse_frontmatter((SKILL / "SKILL.md").read_text())
     assert not diags

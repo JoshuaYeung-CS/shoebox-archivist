@@ -506,11 +506,17 @@ def main(argv=None) -> int:
     parser.add_argument("--round1", type=Path, default=DEFAULT_ROUND1)
     parser.add_argument("--no-kit", action="store_true", help="skip the kit checker even if available")
     parser.add_argument("--no-zip", action="store_true", help="lint only; do not build the ZIP")
+    parser.add_argument("--release", action="store_true",
+                        help="for the ZIP that gets submitted: an open [JOSHUA TO FILL] blank is an error")
     args = parser.parse_args(argv)
 
     skill_dir = args.skill_dir.resolve()
     diags = lint_skill(skill_dir)
     diags += check_open_blanks(args.round1)
+    if args.release:
+        for diag in diags:
+            if diag.code == "DISCLOSURE_BLANK_OPEN":
+                diag.severity = "error"
     if not args.no_kit:
         diags += verify_kit_archive(args.kit_dir.parent.parent)
 
@@ -543,8 +549,9 @@ def main(argv=None) -> int:
         print(f"built {zip_path.relative_to(REPO) if zip_path.is_relative_to(REPO) else zip_path} "
               f"({zip_path.stat().st_size} bytes)")
     print(f"lint: {errors} error(s), {warnings} warning(s)")
-    if errors and zip_path is not None and zip_path.exists():
-        zip_path.unlink()
+    old_or_new = args.dist / f"{skill_dir.name}.zip"
+    if errors and not args.no_zip and old_or_new.exists():
+        old_or_new.unlink()  # one from an earlier run too, or it could be submitted by mistake
         print("removed the ZIP because the lint failed")
     return 1 if errors else 0
 

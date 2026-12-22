@@ -53,7 +53,7 @@ unzip -q vendor-kit/uliya-skill-kit-0.7.3-en.zip -d vendor-kit/extracted
 
 ## Validation
 
-`tools/lint_package.py` checks the Official Rules limits and re-implements the rules of the kit's static checker (`scripts/check-lib.mjs`), then builds a deterministic ZIP with one top-level `shoebox-archivist/` folder and runs the kit checker on both the source folder and a fresh extraction of the ZIP when Node.js and the kit are present. It also reports any open `[JOSHUA TO FILL]` blank as a warning.
+`tools/lint_package.py` checks the Official Rules limits and re-implements the rules of the kit's static checker (`scripts/check-lib.mjs`), then builds a deterministic ZIP with one top-level `shoebox-archivist/` folder and runs the kit checker on both the source folder and a fresh extraction of the ZIP when Node.js and the kit are present. It also reports any open `[JOSHUA TO FILL]` blank: a warning in an everyday run, an error with `--release`, which builds no ZIP until the blank is filled.
 
 Places where the kit's template and its checker disagree are listed in [docs/why-this-idea.md](docs/why-this-idea.md); the Skill follows the checker.
 

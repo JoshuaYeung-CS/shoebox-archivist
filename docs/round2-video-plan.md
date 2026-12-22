@@ -23,6 +23,6 @@ Rules: public YouTube, 3 minutes or less, English narration or full English subt
 
 ## Checks before submitting Round 2
 
-- Re-run `tools/lint_package.py`; the final ZIP must still pass the kit checker.
+- Re-run `tools/lint_package.py --release`; the final ZIP must still pass the kit checker, and no disclosure blank may be open.
 - Update the Skill with anything learned on the NAS (how `create-album` accepts photos, indexing delay, timeline order after `chtimes`) and record changes in the README.
 - Final ZIP and YouTube link due Tue Dec 1, 2:45 am ET (Nov 30, 11:45 pm PT).
