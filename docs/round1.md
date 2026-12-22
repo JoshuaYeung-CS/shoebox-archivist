@@ -47,7 +47,3 @@ Dating depends on on-device OCR and vision; faded handwriting may fall to Decade
 - Uliya Skill Kit 0.7.3 (English), the UGOS Skill Creation Tool, from the UGREEN Hackathon Starter Kit page (uliya-skill-kit-0.7.3-en.zip, SHA-256 cf557e5a022e4297892f39768132855154232efdedeb726b2845450ccd70e1b3). The archive contains no license file; its use is governed by the Hackathon Official Rules and the UGREEN SkillHub User Agreement, Privacy Policy, and Content Submission and Publication Standards. Used as development tooling only (standard, capability catalog, static checker); no kit file is included in the package.
 - No open source libraries, external APIs, external services, models or datasets are included in or required by the Skill. At run time it uses only registered UGOS experts and the NAS on-device models.
 - The Skill text is my own work under the MIT License, Copyright (c) 2026 Joshua Yeung.
-
-## AI tools used (excluded from the word limit)
-
-[JOSHUA TO FILL: AI tools used in development]

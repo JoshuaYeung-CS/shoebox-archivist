@@ -3,7 +3,7 @@
 
 The ten numbered sections are the ten substantive responses. Their answer
 text (headings excluded) must stay within 500 English words; the
-third-party license and tool sections after them are excluded from the
+third-party license section after them is excluded from the
 limit by the Official Rules. The PDF must stay within 1 MB.
 
 Usage: python tools/build_pdf.py [--source docs/round1.md] [--out dist/round1.pdf]

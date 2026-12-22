@@ -213,4 +213,4 @@ Read these when the step that links them runs:
 - [States and edge cases](references/states-and-edge-cases.md): per-step state handling and the edge cases to expect. Read when any step does not return `completed`.
 - [Privacy and permissions](references/privacy-and-permissions.md): what data is read, where it goes, how people are handled and which steps need approval. Read before the first run and whenever the user asks about privacy.
 - [Examples](references/examples.md): sample requests and a worked run with made-up data. Read when the request is unclear.
-- [Disclosure](references/disclosure.md): third-party components, licenses, what was developed for the hackathon, and tools used.
+- [Disclosure](references/disclosure.md): what was developed for the hackathon, third-party components, data flows and licenses.

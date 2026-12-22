@@ -21,7 +21,3 @@ None. All reads and writes happen on the NAS through the registered experts; see
 ## License of this Skill
 
 MIT License. Copyright (c) 2026 Joshua Yeung.
-
-## AI tools used and their principal uses
-
-[JOSHUA TO FILL: AI tools used in development]

@@ -48,7 +48,7 @@ unzip -q vendor-kit/uliya-skill-kit-0.7.3-en.zip -d vendor-kit/extracted
 | SKILL.md covers goal, inputs, CLI capabilities, orchestration, completion and failure | Sections Goal, Required input, Generation-time capability evidence, Orchestration, Completion and failure |
 | References under `references/`, each linked from SKILL.md | All eight linked; the lint fails on an unlinked one |
 | ZIP and package 10 MB or less, 1 MB per file, 100 files or less | About 22 KB zipped, 9 files |
-| Disclosure of third-party components, licenses, principal functionality and tools used | [references/disclosure.md](skill/shoebox-archivist/references/disclosure.md) |
+| Disclosure of principal functionality, third-party components and licenses | [references/disclosure.md](skill/shoebox-archivist/references/disclosure.md), which also covers data flows |
 | PDF of 500 words or less answering the ten questions, 1 MB or less | `dist/round1.pdf`, word count checked by the build and the tests |
 
 ## Validation

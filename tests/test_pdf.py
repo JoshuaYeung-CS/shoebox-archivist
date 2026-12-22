@@ -28,11 +28,10 @@ def test_headings_use_the_official_wording_in_order():
     assert numbered == list(enumerate(bp.QUESTIONS, start=1))
 
 
-def test_license_and_tool_sections_are_present_and_excluded():
+def test_license_section_is_the_only_extra_section():
     _, _, sections = bp.parse(SOURCE)
     extra = [h for h, n, _ in sections if n is None]
-    assert any("Third-party components and licenses" in h for h in extra)
-    assert any("AI tools used" in h for h in extra)
+    assert extra == ["Third-party components and licenses (excluded from the word limit)"]
     assert "uliya-skill-kit-0.7.3-en.zip" in SOURCE
 
 

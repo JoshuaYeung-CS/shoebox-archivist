@@ -47,18 +47,16 @@ def test_real_package_has_no_errors():
     assert codes(lp.lint_skill(SKILL)) == set()
 
 
-def test_real_package_only_warns_about_the_open_disclosure_blank():
-    warnings = [d for d in lp.lint_skill(SKILL) if d.severity == "warning"]
-    assert {d.code for d in warnings} <= {"DISCLOSURE_BLANK_OPEN"}
+def test_real_package_has_no_warnings_or_open_blanks():
+    assert codes(lp.lint_skill(SKILL), "warning") == set()
+    assert lp.check_open_blanks(lp.DEFAULT_ROUND1) == []
 
 
-def test_disclosure_blank_is_reported_while_open(skill):
-    warnings = codes(lp.lint_skill(skill), "warning")
-    if "[JOSHUA TO FILL" in (skill / "references" / "disclosure.md").read_text():
-        assert "DISCLOSURE_BLANK_OPEN" in warnings
-    disclosure = (skill / "references" / "disclosure.md")
-    text = disclosure.read_text()
-    disclosure.write_text(text.replace("[JOSHUA TO FILL: AI tools used in development]", "Filled in."))
+def test_open_blank_is_reported_until_filled(skill):
+    disclosure = skill / "references" / "disclosure.md"
+    append(disclosure, "\n## Notes\n\n[JOSHUA TO FILL: notes]\n")
+    assert "DISCLOSURE_BLANK_OPEN" in codes(lp.lint_skill(skill), "warning")
+    edit(disclosure, "[JOSHUA TO FILL: notes]", "Filled in.")
     assert "DISCLOSURE_BLANK_OPEN" not in codes(lp.lint_skill(skill), "warning")
 
 
